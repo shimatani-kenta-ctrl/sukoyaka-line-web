@@ -115,31 +115,28 @@ export default async function HomePage() {
       {/* スクロール位置に合わせて色が変わるページの地（ScrollEffects が担当） */}
       <div aria-hidden="true" data-page-bg className="page-bg pointer-events-none fixed inset-0 z-[-2]" />
 
-      {/* 事業内容：見出しは作業風景の写真の上に。本文は読みやすい無地の上に */}
-      <section>
-        <div data-bg="ink" className="relative isolate overflow-hidden bg-ink text-white">
-          <img
-            src="/photos/ceiling-air-piping-work.jpg"
-            alt="天井パネルの上でエア配管を敷設する作業員"
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_42%]"
-          />
-          <div aria-hidden="true" className="work-photo-shade absolute inset-0 -z-10" />
-          <Container>
-            <div className="flex min-h-[64vh] flex-col justify-end pb-10 pt-32 md:min-h-[82vh] md:pb-16">
-              <SectionHeading
-                light
-                title="私たちの仕事"
-                side="事業内容"
-                lead="配管の製作から架台の据付、溶接、施工まで。現場で必要な仕事を、一つの会社で完結します。"
-              />
-            </div>
-          </Container>
+      {/* 事業内容 */}
+      <section data-bg="porcelain" className="relative isolate py-20 md:py-32">
+        {/* 背景：作業風景の写真（スクロールしても画面に残り、薄く透けて見える） */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="sticky top-0 h-screen overflow-hidden">
+            <img
+              src="/photos/ceiling-air-piping-work.jpg"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover object-[50%_45%]"
+            />
+            <div className="absolute inset-0 bg-porcelain/80" />
+          </div>
         </div>
-        <div data-bg="porcelain" className="bg-porcelain pb-20 md:pb-32">
-          <Container>
-            <ul data-reveal-stagger="120">
+        <Container>
+          <SectionHeading
+            title="私たちの仕事"
+            side="事業内容"
+            lead="配管の製作から架台の据付、溶接、施工まで。現場で必要な仕事を、一つの会社で完結します。"
+          />
+          <ul data-reveal-stagger="120" className="mt-10 border-t border-line md:mt-14">
               {services.map((s) => (
                 <li
                   key={s.name}
@@ -190,9 +187,8 @@ export default async function HomePage() {
                   )}
                 </li>
               ))}
-            </ul>
-          </Container>
-        </div>
+          </ul>
+        </Container>
       </section>
 
       {/* 横に流れる文字 */}
