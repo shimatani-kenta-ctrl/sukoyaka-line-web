@@ -80,7 +80,7 @@ export function ConsultPanel() {
           </div>
 
           <div data-reveal className="mx-auto mt-12 max-w-2xl rounded-[24px] bg-ink/25 px-6 py-8 backdrop-blur-sm md:px-12 md:py-10">
-            <p className="text-[15px] font-bold tracking-[0.1em]">（よくあるご相談）</p>
+            <p className="text-[15px] font-bold tracking-[0.1em]">よくあるご相談</p>
             <ul className="mt-5 space-y-4">
               {worries.map((w) => (
                 <li key={w} className="flex gap-3 text-[15px] leading-[1.9] md:text-base">

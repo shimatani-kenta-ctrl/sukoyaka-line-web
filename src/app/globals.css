@@ -875,3 +875,15 @@ html.intro-hold .ha-front {
 @media (prefers-reduced-motion: reduce) {
   .logo-shine { animation: none; background: var(--color-ai); }
 }
+
+/* ───────── トップ「私たちの仕事」：見出しの後ろの作業写真にかける影（上は見出し帯から続く紺、下は文字が読める濃さ） ───────── */
+.work-photo-shade {
+  background: linear-gradient(
+    to bottom,
+    var(--color-ink) 0%,
+    rgb(14 42 71 / 0.25) 22%,
+    rgb(14 42 71 / 0.2) 48%,
+    rgb(14 42 71 / 0.88) 86%,
+    var(--color-ink) 100%
+  );
+}

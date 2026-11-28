@@ -115,53 +115,49 @@ export default async function HomePage() {
       {/* スクロール位置に合わせて色が変わるページの地（ScrollEffects が担当） */}
       <div aria-hidden="true" data-page-bg className="page-bg pointer-events-none fixed inset-0 z-[-2]" />
 
-      {/* 事業内容 */}
-      <section data-bg="porcelain" className="relative isolate py-20 md:py-32">
-        {/* 背景：作業風景の写真（スクロールしても画面に残り、薄く透けて見える） */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="sticky top-0 h-screen overflow-hidden">
-            <img
-              src="/photos/ceiling-air-piping-work.jpg"
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover object-[50%_45%]"
-            />
-            <div className="absolute inset-0 bg-porcelain/80" />
-          </div>
-        </div>
-        <Container>
-          <SectionHeading
-            title="私たちの仕事"
-            side="事業内容"
-            lead="配管の製作から架台の据付、溶接、施工まで。現場で必要な仕事を、一つの会社で完結します。"
+      {/* 事業内容：見出しは作業風景の写真の上に。本文は読みやすい無地の上に */}
+      <section>
+        <div data-bg="ink" className="relative isolate overflow-hidden bg-ink text-white">
+          <img
+            src="/photos/ceiling-air-piping-work.jpg"
+            alt="天井パネルの上でエア配管を敷設する作業員"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_42%]"
           />
-          <ul data-reveal-stagger="120" className="mt-14 border-t border-line">
-            {services.map((s, i) => (
-              <li
-                key={s.name}
-                className="service-row group relative grid gap-3 border-b border-line py-8 md:grid-cols-[280px_1fr] md:gap-10 md:py-10"
-              >
-                <h3 className="flex items-center gap-4 text-xl md:text-2xl">
-                  <span
-                    aria-hidden="true"
-                    className="font-display text-[13px] font-medium tracking-[0.2em] text-sky transition-colors group-hover:text-ai"
-                  >
-                    0{i + 1}
-                  </span>
-                  {s.name}
-                </h3>
-                <div>
-                  <p className="text-[15px] text-steel">{s.body}</p>
-                  {s.link && (
-                    <p className="mt-3 text-[14px]">
-                      <Link href={s.link.href} className="text-ai underline underline-offset-4 hover:no-underline">
-                        {s.link.label} →
-                      </Link>
-                    </p>
-                  )}
+          <div aria-hidden="true" className="work-photo-shade absolute inset-0 -z-10" />
+          <Container>
+            <div className="flex min-h-[64vh] flex-col justify-end pb-10 pt-32 md:min-h-[82vh] md:pb-16">
+              <SectionHeading
+                light
+                title="私たちの仕事"
+                side="事業内容"
+                lead="配管の製作から架台の据付、溶接、施工まで。現場で必要な仕事を、一つの会社で完結します。"
+              />
+            </div>
+          </Container>
+        </div>
+        <div data-bg="porcelain" className="pb-20 md:pb-32">
+          <Container>
+            <ul data-reveal-stagger="120">
+              {services.map((s) => (
+                <li
+                  key={s.name}
+                  className="grid gap-6 border-b border-line py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-16 md:py-20"
+                >
+                  <div className="md:sticky md:top-32">
+                    <h3 className="text-[22px] leading-[1.5] text-ink md:text-[30px]">{s.name}</h3>
+                    <p className="mt-4 text-[15px] leading-[2] text-steel md:mt-6 md:text-base md:leading-[2.1]">{s.body}</p>
+                    {s.link && (
+                      <p className="mt-4 text-[14px]">
+                        <Link href={s.link.href} className="text-ai underline underline-offset-4 hover:no-underline">
+                          {s.link.label} →
+                        </Link>
+                      </p>
+                    )}
+                  </div>
                   {s.media && (
-                    <div className={`mt-6 grid gap-4 ${s.media.length > 1 ? "max-w-[520px] grid-cols-2" : "max-w-[320px]"}`}>
+                    <div className={`grid gap-3 md:gap-5 ${s.media.length > 1 ? "grid-cols-2" : "max-w-[360px] grid-cols-1"}`}>
                       {s.media.map((m) => (
                         <figure key={m.src} data-reveal="scale">
                           {m.type === "video" ? (
@@ -192,11 +188,11 @@ export default async function HomePage() {
                       ))}
                     </div>
                   )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Container>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </div>
       </section>
 
       {/* 横に流れる文字 */}
