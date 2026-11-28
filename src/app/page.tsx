@@ -136,32 +136,25 @@ export default async function HomePage() {
             side="事業内容"
             lead="配管の製作から架台の据付、溶接、施工まで。現場で必要な仕事を、一つの会社で完結します。"
           />
-          <ul data-reveal-stagger="120" className="mt-14 border-t border-line">
-            {services.map((s, i) => (
-              <li
-                key={s.name}
-                className="service-row group relative grid gap-3 border-b border-line py-8 md:grid-cols-[280px_1fr] md:gap-10 md:py-10"
-              >
-                <h3 className="flex items-center gap-4 text-xl md:text-2xl">
-                  <span
-                    aria-hidden="true"
-                    className="font-display text-[13px] font-medium tracking-[0.2em] text-sky transition-colors group-hover:text-ai"
-                  >
-                    0{i + 1}
-                  </span>
-                  {s.name}
-                </h3>
-                <div>
-                  <p className="text-[15px] text-steel">{s.body}</p>
-                  {s.link && (
-                    <p className="mt-3 text-[14px]">
-                      <Link href={s.link.href} className="text-ai underline underline-offset-4 hover:no-underline">
-                        {s.link.label} →
-                      </Link>
-                    </p>
-                  )}
+          <ul data-reveal-stagger="120" className="mt-10 border-t border-line md:mt-14">
+              {services.map((s) => (
+                <li
+                  key={s.name}
+                  className="grid gap-6 border-b border-line py-12 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-16 md:py-20"
+                >
+                  <div className="md:sticky md:top-32">
+                    <h3 className="text-[22px] leading-[1.5] text-ink md:text-[30px]">{s.name}</h3>
+                    <p className="mt-4 text-[15px] leading-[2] text-steel md:mt-6 md:text-base md:leading-[2.1]">{s.body}</p>
+                    {s.link && (
+                      <p className="mt-4 text-[14px]">
+                        <Link href={s.link.href} className="text-ai underline underline-offset-4 hover:no-underline">
+                          {s.link.label} →
+                        </Link>
+                      </p>
+                    )}
+                  </div>
                   {s.media && (
-                    <div className={`mt-6 grid gap-4 ${s.media.length > 1 ? "max-w-[520px] grid-cols-2" : "max-w-[320px]"}`}>
+                    <div className={`grid gap-3 md:gap-5 ${s.media.length > 1 ? "grid-cols-2" : "max-w-[360px] grid-cols-1"}`}>
                       {s.media.map((m) => (
                         <figure key={m.src} data-reveal="scale">
                           {m.type === "video" ? (
@@ -192,9 +185,8 @@ export default async function HomePage() {
                       ))}
                     </div>
                   )}
-                </div>
-              </li>
-            ))}
+                </li>
+              ))}
           </ul>
         </Container>
       </section>

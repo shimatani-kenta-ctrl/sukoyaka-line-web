@@ -101,10 +101,10 @@ export function OneStop() {
           {features.map((f) => (
             <li key={f.no} data-reveal className="grid gap-6 md:grid-cols-[1fr_1.2fr] md:gap-16">
               <div>
-                <p className="text-right font-display text-[44px] font-light leading-none text-pipe underline decoration-1 underline-offset-[10px] md:text-left md:text-[64px]">
+                <p className="font-display text-[44px] font-light leading-none text-pipe underline decoration-1 underline-offset-[10px] md:text-[64px]">
                   {f.no}
                 </p>
-                <p className="mt-8 text-[15px] font-bold text-steel md:text-base">（{f.note}）</p>
+                <p className="mt-8 text-[14px] font-bold tracking-[0.08em] text-ai md:text-[15px]">{f.note}</p>
                 <h3 className="mt-4 text-[26px] leading-[1.7] text-ink md:text-[32px]">
                   {f.before}
                   <br />
