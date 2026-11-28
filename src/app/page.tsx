@@ -137,7 +137,7 @@ export default async function HomePage() {
             </div>
           </Container>
         </div>
-        <div data-bg="porcelain" className="pb-20 md:pb-32">
+        <div data-bg="porcelain" className="bg-porcelain pb-20 md:pb-32">
           <Container>
             <ul data-reveal-stagger="120">
               {services.map((s) => (
