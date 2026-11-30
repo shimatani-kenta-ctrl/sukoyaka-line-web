@@ -24,7 +24,10 @@ export type ColumnVisualKey =
   | "onestop"
   | "overtimecap"
   | "workdays"
-  | "dayclock";
+  | "dayclock"
+  | "pipetypes"
+  | "bysystem"
+  | "threeconds";
 
 const AI = "#003479";
 const SKY = "#00c2cb";
@@ -345,6 +348,42 @@ const visuals: Record<ColumnVisualKey, { label: string; svg: React.ReactNode }> 
         <line x1="50" y1="38" x2="50" y2="20" stroke={AI} strokeWidth="3" strokeLinecap="round" />
         <line x1="50" y1="38" x2="63" y2="44" stroke={SKY} strokeWidth="3" strokeLinecap="round" />
         <circle cx="50" cy="38" r="3" fill={INK} />
+      </>
+    ),
+  },
+  /* 配管の材質 */
+  pipetypes: {
+    label: "鋼管・ステンレス・塩ビ",
+    svg: (
+      <>
+        <rect x="12" y="16" width="76" height="10" rx="5" fill={AI} />
+        <rect x="12" y="32" width="76" height="10" rx="5" fill={SKY} />
+        <rect x="12" y="48" width="76" height="10" rx="5" fill={SOFT} stroke={AI} strokeWidth="1.5" />
+      </>
+    ),
+  },
+  bysystem: {
+    label: "系統ごとに管を選ぶ",
+    svg: (
+      <>
+        {["冷却水", "蒸気", "給水", "排水"].map((t, i) => (
+          <g key={t}>
+            <rect x="10" y={8 + i * 15} width="34" height="11" rx="2" fill={i === 1 ? AI : SOFT} />
+            <text x="27" y={16 + i * 15} textAnchor="middle" fontSize="7" fontWeight="700" fill={i === 1 ? "#fff" : INK}>{t}</text>
+            <line x1="48" y1={13.5 + i * 15} x2="90" y2={13.5 + i * 15} stroke={i === 1 ? AI : STEEL} strokeWidth="3" strokeLinecap="round" />
+          </g>
+        ))}
+      </>
+    ),
+  },
+  threeconds: {
+    label: "流体・温度・場所",
+    svg: (
+      <>
+        <circle cx="38" cy="30" r="17" fill={SOFT} fillOpacity="0.9" />
+        <circle cx="62" cy="30" r="17" fill={SKY} fillOpacity="0.55" />
+        <circle cx="50" cy="48" r="17" fill={AI} fillOpacity="0.45" />
+        <text x="50" y="42" textAnchor="middle" fontSize="9" fontWeight="800" fill={INK}>材質</text>
       </>
     ),
   },

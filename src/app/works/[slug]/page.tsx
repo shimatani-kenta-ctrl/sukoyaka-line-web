@@ -22,6 +22,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 /** 施工事例の最後に出す関連コラム（発注をご検討の方向け）。題名は各コラムの title と同じ */
 const relatedColumns = [
+  { label: "配管の材質の選び方｜鋼管・ステンレス・塩ビ管と、工場配管で考える3つの条件", href: "/column/pipe-material/" },
   { label: "工場の休止期間に配管工事を終わらせるには｜段取りの流れとポイント", href: "/column/shutdown-piping-work/" },
   { label: "多重下請と直接依頼の違い｜配管工事を直接頼むメリット", href: "/column/direct-contract/" },
 ];
