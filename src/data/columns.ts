@@ -17,6 +17,15 @@ export const columns: {
   visuals?: ColumnVisualKey[];
 }[] = [
   {
+    href: "/column/pipe-material/",
+    published: "2026-12-01",
+    date: "2026年12月1日",
+    title: "配管の材質の選び方｜鋼管・ステンレス・塩ビ管と、工場配管で考える3つの条件",
+    summary: "配管の材質を決める「流体・温度・設置場所」の3つの条件と、国土交通省の標準仕様書にある系統ごとの管の種類を、施工事例をもとに解説します。",
+    audience: "client",
+    visuals: ["threeconds", "bysystem", "pipetypes"],
+  },
+  {
     href: "/column/overtime-cap/",
     published: "2026-11-15",
     date: "2026年11月15日",
