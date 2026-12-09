@@ -136,7 +136,7 @@ export default function RecruitPage() {
               </li>
             </ol>
           </nav>
-          <div data-reveal-stagger="120" className="mt-auto pt-[34svh] md:my-auto md:max-w-[600px] md:pt-10">
+          <div data-reveal-stagger="120" className="mt-auto pt-[42svh] md:my-auto md:max-w-[600px] md:pt-10">
             <p className="font-display text-[13px] tracking-[0.3em] text-sky">RECRUIT ─ 配管工・溶接工 募集</p>
             <h1 className="mt-5 text-[40px] font-extrabold leading-[1.25] md:text-[68px]">
               <span className="line-mask" style={{ ["--i" as string]: 0 }}>
