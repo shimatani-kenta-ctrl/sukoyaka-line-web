@@ -13,6 +13,8 @@ import { useEffect, useRef } from "react";
  * - data-parallax="0.15" … スクロールに合わせてゆっくり動く（PCのみ）
  * - data-progress       … スクロールに合わせて線を伸ばし、届いた段階（data-progress-step）を点灯
  * - data-tilt           … マウスの位置に合わせて写真カードが少し傾き、光が当たる（マウス操作のPCのみ）
+ * - data-scrub          … スクロールで画面の上へ出ていく割合を --se（0→1）で渡す（採用ページの見出し写真）
+ * - data-hscroll        … 縦にスクロールすると、中の列（data-hscroll-track）が横へ流れる
  *
  * JavaScriptが無効な環境や「視差効果を減らす」設定の方には、最初からすべて表示します。
  */
@@ -184,6 +186,45 @@ export function ScrollEffects() {
         });
       });
     };
+    // 見出し写真など：スクロールで画面の上へ出ていく割合を --se に入れる
+    const scrubs = reduce ? [] : Array.from(document.querySelectorAll<HTMLElement>("[data-scrub]"));
+    // 横に流れる写真の列：縦のスクロール量を、列の横移動に置き換える
+    const hscrolls = Array.from(document.querySelectorAll<HTMLElement>("[data-hscroll]"));
+    const setupHscroll = () => {
+      hscrolls.forEach((box) => {
+        const pin = box.querySelector<HTMLElement>("[data-hscroll-pin]");
+        const track = box.querySelector<HTMLElement>("[data-hscroll-track]");
+        if (!pin || !track) return;
+        // 動きを減らす設定の方と、縦が短い画面では、指で横に送れるふつうの列のままにする
+        const on = !reduce && window.innerHeight >= 640;
+        box.classList.toggle("is-on", on);
+        if (!on) {
+          box.style.removeProperty("height");
+          track.style.removeProperty("transform");
+          return;
+        }
+        const hh = document.querySelector<HTMLElement>("header")?.offsetHeight ?? 64;
+        box.style.setProperty("--hh", `${hh}px`);
+        const travel = Math.max(0, track.offsetWidth - document.documentElement.clientWidth);
+        box.dataset.travel = String(travel);
+        box.dataset.hh = String(hh);
+        const pb = parseFloat(getComputedStyle(box).paddingBottom) || 0;
+        box.style.height = `${pin.offsetHeight + travel + pb}px`;
+      });
+    };
+    setupHscroll();
+    const updateHscroll = () => {
+      hscrolls.forEach((box) => {
+        if (!box.classList.contains("is-on")) return;
+        const track = box.querySelector<HTMLElement>("[data-hscroll-track]");
+        if (!track) return;
+        const travel = Number(box.dataset.travel) || 0;
+        const hh = Number(box.dataset.hh) || 64;
+        const p = travel ? Math.min(1, Math.max(0, (hh - box.getBoundingClientRect().top) / travel)) : 0;
+        track.style.transform = `translate3d(${(-p * travel).toFixed(1)}px, 0, 0)`;
+        box.style.setProperty("--hx", p.toFixed(4));
+      });
+    };
     // ページの地の色：画面の中ほどにある部分の色へ、ゆっくり切り替える
     const pageBg = document.querySelector<HTMLElement>("[data-page-bg]");
     const bgParts = Array.from(document.querySelectorAll<HTMLElement>("[data-bg]"));
@@ -195,6 +236,12 @@ export function ScrollEffects() {
       const y = window.scrollY;
       const vh = window.innerHeight;
       updateProgress(vh);
+      updateHscroll();
+      scrubs.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0) return;
+        el.style.setProperty("--se", Math.min(1, Math.max(0, -r.top / Math.max(1, r.height))).toFixed(4));
+      });
       if (pageBg && bgParts.length) {
         let next = bgParts[0].dataset.bg ?? "";
         for (const el of bgParts) {
@@ -230,9 +277,13 @@ export function ScrollEffects() {
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
-    if (parallax.length || marquees.length || heroPin || pageBg || progressBoxes.length) {
+    const onResize = () => {
+      setupHscroll();
+      onScroll();
+    };
+    if (parallax.length || marquees.length || heroPin || pageBg || progressBoxes.length || scrubs.length || hscrolls.length) {
       window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onScroll);
+      window.addEventListener("resize", onResize);
       update();
     }
 
@@ -241,7 +292,7 @@ export function ScrollEffects() {
       mo.disconnect();
       countIo.disconnect();
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
       if (raf) cancelAnimationFrame(raf);
     };
   }, [pathname]);
