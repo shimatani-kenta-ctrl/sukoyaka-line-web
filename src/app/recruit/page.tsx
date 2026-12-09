@@ -383,7 +383,7 @@ export default function RecruitPage() {
       {/* 現場の仕事：縦にスクロールすると、写真の列が横へ流れる（動きを減らす設定の方・JavaScriptなしでは、指で横に送れる列になる） */}
       <section data-hscroll className="hscroll pb-20 md:pb-28">
         <div data-hscroll-pin className="hscroll-pin">
-          <Container>
+          <Container className="w-full">
             <SectionHeading
               title="この手で、つくる仕事。"
               side="現場の仕事"
@@ -415,7 +415,7 @@ export default function RecruitPage() {
               </li>
             ))}
           </ul>
-          <Container>
+          <Container className="w-full">
             <div aria-hidden="true" className="hscroll-bar mt-6">
               <span />
             </div>
