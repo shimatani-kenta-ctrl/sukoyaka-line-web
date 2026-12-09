@@ -875,3 +875,180 @@ html.intro-hold .ha-front {
 @media (prefers-reduced-motion: reduce) {
   .logo-shine { animation: none; background: var(--color-ai); }
 }
+
+/* ───────── 採用ページの見出し：現場写真を大きく。開いたときにゆっくり引き、スクロールで奥へ動く（--se：0→1） ───────── */
+.rc-hero {
+  --se: 0;
+}
+.rc-hero-photo {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: -1;
+  height: 78svh;
+  overflow: hidden;
+}
+.rc-hero-zoom {
+  height: 100%;
+  animation: rc-zoom 2.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rc-hero-zoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  transform: translate3d(0, calc(var(--se) * 110px), 0) scale(calc(1.02 + var(--se) * 0.12));
+  will-change: transform;
+}
+.rc-hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(14 42 71 / 0.55) 0%,
+    rgb(14 42 71 / 0.1) 18%,
+    rgb(14 42 71 / 0.3) 36%,
+    rgb(14 42 71 / 0.86) 52%,
+    var(--color-ink) 68%
+  );
+}
+@keyframes rc-zoom {
+  from { transform: scale(1.2); }
+  to { transform: scale(1); }
+}
+@media (min-width: 768px) {
+  .rc-hero-photo {
+    inset: 0 0 0 44%;
+    height: auto;
+  }
+  .rc-hero-shade {
+    background:
+      linear-gradient(to right, var(--color-ink) 0%, rgb(14 42 71 / 0.45) 34%, rgb(14 42 71 / 0.08) 100%),
+      linear-gradient(to top, rgb(14 42 71 / 0.55) 0%, rgb(14 42 71 / 0) 30%);
+  }
+}
+
+/* キャッチコピーが1行ずつ、下からせり上がる */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.line-mask > span {
+  display: block;
+  transform: translate3d(0, 112%, 0);
+  animation: line-up 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 150ms + 300ms);
+}
+@keyframes line-up {
+  to { transform: none; }
+}
+
+/* ───────── 横に流れる写真の列。.is-on（ScrollEffects が付ける）のとき、縦スクロールで横へ流れる ───────── */
+.hscroll {
+  --gut: 16px;
+  --hx: 0;
+}
+@media (min-width: 768px) {
+  .hscroll {
+    --gut: max(32px, calc((100vw - 72rem) / 2 + 32px));
+  }
+}
+.hscroll-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-inline: var(--gut);
+  scroll-padding-inline: var(--gut);
+}
+.hscroll-item {
+  flex: none;
+  width: min(72vw, 320px);
+  scroll-snap-align: start;
+}
+.hscroll-bar {
+  display: none;
+}
+.hscroll.is-on .hscroll-pin {
+  position: sticky;
+  top: var(--hh, 64px);
+  height: calc(100svh - var(--hh, 64px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.hscroll.is-on .hscroll-track {
+  width: max-content;
+  overflow: visible;
+  will-change: transform;
+}
+.hscroll.is-on .hscroll-item {
+  width: calc(min(44svh, 460px) * 0.8);
+}
+.hscroll.is-on .hscroll-bar {
+  display: block;
+  height: 3px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+.hscroll.is-on .hscroll-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-ai), var(--color-sky));
+  transform-origin: left center;
+  transform: scaleX(var(--hx));
+}
+@media (min-width: 768px) {
+  .hscroll-track { gap: 24px; }
+}
+
+/* ───────── ある1日の流れ：スクロールに合わせて線が伸び、届いた時刻の丸が点灯する（--sp：0→1） ───────── */
+.dayline {
+  --sp: 0;
+}
+.dayline-track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+.dayline-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-sky);
+  transform-origin: top center;
+  transform: scaleY(var(--sp));
+}
+.dayline-node {
+  position: absolute;
+  left: -5px;
+  top: 26px;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  border: 3px solid var(--color-line);
+  background: #fff;
+  transition: border-color 0.4s ease, background-color 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.dayline-step.is-reached .dayline-node,
+html:not(.js) .dayline-node {
+  border-color: var(--color-sky);
+  background: var(--color-sky);
+  transform: scale(1.15);
+}
+html:not(.js) .dayline {
+  --sp: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-hero-zoom { animation: none; }
+  .rc-hero-zoom img { transform: none; }
+  .line-mask > span { animation: none; transform: none; }
+  .dayline { --sp: 1 !important; }
+  .dayline-node { transition: none; }
+}
