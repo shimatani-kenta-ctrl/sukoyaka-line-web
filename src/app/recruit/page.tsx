@@ -462,6 +462,11 @@ export default function RecruitPage() {
               建設業の残業上限規制と、求人で確認したいこと（コラム）
             </Link>
           </p>
+          <p className="mt-2 text-[14px]">
+            <Link href="/column/pipefitter-safety/" className="text-ai underline underline-offset-4">
+              配管工の仕事は危ない？労働災害のデータと、作業前の危険予知（KY）（コラム）
+            </Link>
+          </p>
           <div className="mt-12 flex flex-col gap-4 border border-line bg-white px-6 py-6 md:flex-row md:items-center md:justify-between md:px-8">
             <p className="text-[15px] text-steel">現場の様子や社員のリアルな1日は、Instagramでも発信しています。</p>
             <a

@@ -27,7 +27,10 @@ export type ColumnVisualKey =
   | "dayclock"
   | "pipetypes"
   | "bysystem"
-  | "threeconds";
+  | "threeconds"
+  | "constdeaths"
+  | "ky4"
+  | "pointcall";
 
 const AI = "#003479";
 const SKY = "#00c2cb";
@@ -384,6 +387,43 @@ const visuals: Record<ColumnVisualKey, { label: string; svg: React.ReactNode }> 
         <circle cx="62" cy="30" r="17" fill={SKY} fillOpacity="0.55" />
         <circle cx="50" cy="48" r="17" fill={AI} fillOpacity="0.45" />
         <text x="50" y="42" textAnchor="middle" fontSize="9" fontWeight="800" fill={INK}>材質</text>
+      </>
+    ),
+  },
+  /* 配管工の安全（数字は厚生労働省「令和6年 労働災害発生状況」より） */
+  constdeaths: {
+    label: "建設業の死亡者数（R6）",
+    svg: (
+      <>
+        <text x="50" y="40" textAnchor="middle" fontSize="20" fontWeight="800" fill={AI}>232</text>
+        <text x="50" y="56" textAnchor="middle" fontSize="10" fontWeight="700" fill={INK}>人</text>
+      </>
+    ),
+  },
+  ky4: {
+    label: "KYの4ラウンド",
+    svg: (
+      <>
+        {[0, 1, 2, 3].map((i) => (
+          <g key={i}>
+            <circle cx={17 + i * 22} cy="36" r="9" fill={i === 3 ? AI : SOFT} />
+            <text x={17 + i * 22} y="39.5" textAnchor="middle" fontSize="9" fontWeight="800" fill={i === 3 ? "#fff" : INK}>
+              {i + 1}
+            </text>
+            {i < 3 && <line x1={27 + i * 22} y1="36" x2={29 + i * 22} y2="36" stroke={STEEL} strokeWidth="2" />}
+          </g>
+        ))}
+      </>
+    ),
+  },
+  pointcall: {
+    label: "指差呼称",
+    svg: (
+      <>
+        <rect x="12" y="20" width="12" height="13" rx="2" fill={AI} />
+        <text x="28" y="30" fontSize="9" fontWeight="800" fill={INK}>0.38%</text>
+        <rect x="12" y="42" width="72" height="13" rx="2" fill={SOFT} />
+        <text x="16" y="52" fontSize="9" fontWeight="800" fill={INK}>2.38%（なし）</text>
       </>
     ),
   },
