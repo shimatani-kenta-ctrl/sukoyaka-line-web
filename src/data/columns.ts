@@ -20,7 +20,7 @@ export const columns: {
     href: "/column/pipefitter-safety/",
     published: "2026-12-15",
     date: "2026年12月15日",
-    title: "配管工の仕事は危ない？｜労働災害のデータと、現場で毎朝行う危険予知（KY）",
+    title: "配管工の仕事は危ない？｜労働災害のデータと、作業前に行う危険予知（KY）",
     summary: "厚生労働省の労働災害のデータで建設業の現状を整理し、配管の現場で行う危険予知（KY）・指差呼称・特別教育と、求人で確認したい安全のことを解説します。",
     audience: "jobseeker",
     visuals: ["constdeaths", "ky4", "pointcall"],

@@ -464,7 +464,7 @@ export default function RecruitPage() {
           </p>
           <p className="mt-2 text-[14px]">
             <Link href="/column/pipefitter-safety/" className="text-ai underline underline-offset-4">
-              配管工の仕事は危ない？労働災害のデータと、毎朝の危険予知（KY）（コラム）
+              配管工の仕事は危ない？労働災害のデータと、作業前の危険予知（KY）（コラム）
             </Link>
           </p>
           <div className="mt-12 flex flex-col gap-4 border border-line bg-white px-6 py-6 md:flex-row md:items-center md:justify-between md:px-8">

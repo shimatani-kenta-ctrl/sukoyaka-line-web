@@ -5,7 +5,7 @@ import { daySchedule, dayScheduleNote, job } from "@/data/jobs";
 import { pageMeta } from "@/lib/seo";
 
 const path = "/column/pipefitter-safety/";
-const title = "配管工の仕事は危ない？｜労働災害のデータと、現場で毎朝行う危険予知（KY）";
+const title = "配管工の仕事は危ない？｜労働災害のデータと、作業前に行う危険予知（KY）";
 const description =
   "建設業は、労働災害による死亡者数が業種別でもっとも多い産業です。厚生労働省「令和6年 労働災害発生状況」のデータで現状を整理し、配管の現場で行われている危険予知（KY）・指差呼称・特別教育などの安全の仕組みと、求人で確認したいことを解説します。";
 
