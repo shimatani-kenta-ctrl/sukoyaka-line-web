@@ -14,6 +14,7 @@ export function CtaBand() {
         <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
           <Link
             href="/estimate/"
+            data-magnet
             className="flex min-h-14 flex-col items-center justify-center rounded-sm bg-sky px-8 text-ink transition-colors hover:bg-sky-soft"
           >
             <span className="text-[11px] tracking-[0.2em]">選ぶだけ・約1分</span>
@@ -21,6 +22,7 @@ export function CtaBand() {
           </Link>
           <Link
             href="/contact/"
+            data-magnet
             className="flex min-h-14 items-center justify-center rounded-sm border border-white/70 px-8 tracking-[0.1em] transition-colors hover:bg-white hover:text-ink"
           >
             問い合わせフォーム

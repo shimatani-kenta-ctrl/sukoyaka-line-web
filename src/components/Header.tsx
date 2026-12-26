@@ -87,6 +87,7 @@ export function Header() {
             <li>
               <Link
                 href="/contact/"
+                data-magnet
                 className="inline-flex items-center rounded-sm bg-ai px-5 py-2.5 text-white transition-colors hover:bg-ai-bright"
               >
                 お問い合わせ
@@ -114,15 +115,25 @@ export function Header() {
         </div>
       </div>
 
+      {/* スマホのメニュー：右からすっと出る引き出し。後ろは薄暗くし、そこを押しても閉じる */}
+      <div
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+        className={`fixed inset-x-0 bottom-0 top-16 bg-ink/55 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
       <div
         id="mobile-menu"
-        hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto bg-ink text-white lg:hidden"
+        inert={!open}
+        className={`drawer fixed bottom-0 right-0 top-16 w-[84%] max-w-[360px] overflow-y-auto bg-ink text-white shadow-[-24px_0_48px_-24px_rgba(0,0,0,0.6)] lg:hidden ${
+          open ? "is-open" : ""
+        }`}
       >
         <nav aria-label="モバイルメニュー" className="px-6 py-8">
           <ul className="divide-y divide-white/10 border-y border-white/10">
-            {site.nav.map((item) => (
-              <li key={item.href}>
+            {site.nav.map((item, i) => (
+              <li key={item.href} className="drawer-item" style={{ ["--i" as string]: i }}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
@@ -134,7 +145,7 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 space-y-3 text-sm">
+          <div className="drawer-item mt-8 space-y-3 text-sm" style={{ ["--i" as string]: site.nav.length }}>
             <Link href="/contact/" className="block rounded-sm border border-sky py-3.5 text-center text-sky">
               問い合わせフォーム
             </Link>

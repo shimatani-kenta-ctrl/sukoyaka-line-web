@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/config/site";
 import { JsonLd } from "./ui";
+import { TypeTitle } from "./TypeTitle";
 
 type Props = {
   title: string;
@@ -52,7 +53,9 @@ export function PageHero({ title, lead, path, parent }: Props) {
             </li>
           </ol>
         </nav>
-        <h1 className="mt-8 text-3xl md:text-5xl">{title}</h1>
+        <h1 className="mt-8 text-3xl md:text-5xl">
+          <TypeTitle text={title} />
+        </h1>
         <p className="mt-5 max-w-xl text-[15px] text-white/80">{lead}</p>
       </div>
       <JsonLd

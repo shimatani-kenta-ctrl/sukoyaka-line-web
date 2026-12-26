@@ -28,7 +28,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 const fieldPhotos = [
-  { src: "/photos/ceiling-air-piping-work.jpg", alt: "天井パネルの上でエア配管を敷設する作業", caption: "天井パネル上でのエア配管の敷設作業" },
+  { src: "/works/nara-chemical-plant-cooling-water-2025-08/1.jpg", alt: "健やかラインが施工した、化学工場の冷却水配管と配管支持架台", caption: "化学工場の冷却水配管と配管支持架台" },
   { src: "/photos/ahu-piping-frame-1.jpg", alt: "空調機まわりの配管と架台（保温は別工事）", caption: "空調機まわりの配管と架台（保温は別工事）" },
   { src: "/photos/ahu-piping-frame-2.jpg", alt: "空調機まわりの配管と架台（保温は別工事）", caption: "空調機まわりの配管と架台（保温は別工事）" },
   { src: "/photos/flange-inner-weld.jpg", alt: "フランジ内側の溶接部", caption: "フランジ内側の溶接" },
@@ -46,8 +46,9 @@ const highlights: { label: string; value: string; count?: { before: string; to: 
 ];
 
 const heroPhoto = {
-  src: "/works/nara-chemical-plant-cooling-water-2025-08/1.jpg",
-  alt: "健やかラインが施工した、化学工場の冷却水配管と配管支持架台",
+  src: "/photos/ceiling-air-piping-work.jpg",
+  alt: "天井パネルの上でエア配管を敷設する作業員",
+  caption: "天井パネル上でのエア配管の敷設作業",
 };
 
 export default function RecruitPage() {
@@ -112,10 +113,17 @@ export default function RecruitPage() {
       <JsonLd data={faqPage} />
       <JsonLd data={breadcrumb} />
 
-      {/* ファーストビュー */}
-      <section className="relative overflow-hidden bg-ink text-white">
-        <Container className="pb-16 pt-10 md:pb-24 md:pt-14">
-          <nav aria-label="パンくずリスト" className="text-[12px] text-white/60">
+      {/* ファーストビュー：現場の写真を大きく見せ、キャッチコピーが1行ずつせり上がる。スクロールすると写真がゆっくり奥へ動く */}
+      <section data-scrub className="rc-hero relative isolate overflow-hidden bg-ink text-white">
+        <div className="rc-hero-photo">
+          <div className="rc-hero-zoom">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={heroPhoto.src} alt={heroPhoto.alt} width={900} height={1200} />
+          </div>
+          <div aria-hidden="true" className="rc-hero-shade" />
+        </div>
+        <Container className="relative flex min-h-[calc(100svh-64px)] flex-col pb-14 pt-10 md:min-h-[calc(100svh-80px)] md:pb-20 md:pt-14">
+          <nav aria-label="パンくずリスト" className="text-[12px] text-white/70">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
                 <Link href="/" className="hover:text-sky">
@@ -128,42 +136,34 @@ export default function RecruitPage() {
               </li>
             </ol>
           </nav>
-          <div className="mt-10 grid items-center gap-12 md:grid-cols-[1.15fr_1fr] md:gap-14">
-            <div data-reveal-stagger="120">
-              <p className="font-display text-[13px] tracking-[0.3em] text-sky">RECRUIT ─ 配管工・溶接工 募集</p>
-              <h1 className="mt-5 text-[40px] font-extrabold leading-[1.25] md:text-[68px]">
-                この業界を、
-                <br />
+          <div data-reveal-stagger="120" className="mt-auto pt-[42svh] md:my-auto md:max-w-[600px] md:pt-10">
+            <p className="font-display text-[13px] tracking-[0.3em] text-sky">RECRUIT ─ 配管工・溶接工 募集</p>
+            <h1 className="mt-5 text-[40px] font-extrabold leading-[1.25] md:text-[68px]">
+              <span className="line-mask" style={{ ["--i" as string]: 0 }}>
+                <span>この業界を、</span>
+              </span>
+              <span className="line-mask" style={{ ["--i" as string]: 1 }}>
                 <span className="text-sky">俺たちの世代で</span>
-                <br />
-                変える。
-              </h1>
-              <p className="mt-8 max-w-xl text-[17px] font-bold leading-[1.9] md:text-[19px]">
-                職人の高齢化。人手不足。若手が育たない。
-                <br />
-                「見て覚えろ」で何年も下積みさせる時代は、もう終わりにしたい。
-              </p>
-              <p className="mt-4 max-w-xl text-[15px] leading-[2] text-white/80 md:text-base">
-                健やかラインは、若い力が主役になれる配管会社をつくるために生まれました。経験はいらない。必要なのは、前に進もうとする気持ちだけです。
-              </p>
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-                <ButtonLink href="/contact/?type=recruit" variant="light">
-                  まずは会いに行く
-                </ButtonLink>
-              </div>
-              <p className="mt-4 text-[13px] text-white/60">履歴書不要。話を聞くだけでもOKです。</p>
+              </span>
+              <span className="line-mask" style={{ ["--i" as string]: 2 }}>
+                <span>変える。</span>
+              </span>
+            </h1>
+            <p className="mt-8 max-w-xl text-[17px] font-bold leading-[1.9] md:text-[19px]">
+              職人の高齢化。人手不足。若手が育たない。
+              <br />
+              「見て覚えろ」で何年も下積みさせる時代は、もう終わりにしたい。
+            </p>
+            <p className="mt-4 max-w-xl text-[15px] leading-[2] text-white/85 md:text-base">
+              健やかラインは、若い力が主役になれる配管会社をつくるために生まれました。経験はいらない。必要なのは、前に進もうとする気持ちだけです。
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/contact/?type=recruit" variant="light">
+                まずは会いに行く
+              </ButtonLink>
             </div>
-            <figure data-reveal="right">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={heroPhoto.src}
-                alt={heroPhoto.alt}
-                width={1200}
-                height={900}
-                className="aspect-[4/3] w-full rounded-sm object-cover"
-              />
-              <figcaption className="mt-3 text-[12px] text-white/60">私たちが施工した、化学工場の冷却水配管と配管支持架台</figcaption>
-            </figure>
+            <p className="mt-4 text-[13px] text-white/70">履歴書不要。話を聞くだけでもOKです。</p>
+            <p className="mt-8 text-[12px] text-white/60">写真：{heroPhoto.caption}</p>
           </div>
         </Container>
       </section>
@@ -380,17 +380,19 @@ export default function RecruitPage() {
 
       <Marquee text="未経験から、一生モノの技術を。" speed={0.3} className="py-12" />
 
-      {/* 現場の仕事 */}
-      <section className="pb-20 md:pb-28">
-        <Container>
-          <SectionHeading
-            title="この手で、つくる仕事。"
-            side="現場の仕事"
-            lead="実際の現場で、私たちが手がけた配管・溶接の仕事です。未経験の方も、先輩と組んで一つずつ身につけていきます。"
-          />
-          <ul data-reveal-stagger="100" className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
-            {fieldPhotos.map((p) => (
-              <li key={p.src}>
+      {/* 現場の仕事：縦にスクロールすると、写真の列が横へ流れる（動きを減らす設定の方・JavaScriptなしでは、指で横に送れる列になる） */}
+      <section data-hscroll className="hscroll pb-20 md:pb-28">
+        <div data-hscroll-pin className="hscroll-pin">
+          <Container className="w-full">
+            <SectionHeading
+              title="この手で、つくる仕事。"
+              side="現場の仕事"
+              lead="実際の現場で、私たちが手がけた配管・溶接の仕事です。未経験の方も、先輩と組んで一つずつ身につけていきます。"
+            />
+          </Container>
+          <ul data-hscroll-track className="hscroll-track mt-8 md:mt-12">
+            {fieldPhotos.map((p, i) => (
+              <li key={p.src} className="hscroll-item">
                 <figure>
                   <div data-tilt className="tilt overflow-hidden">
                     <img
@@ -403,12 +405,22 @@ export default function RecruitPage() {
                       className="aspect-[4/5] w-full bg-mist object-cover"
                     />
                   </div>
-                  <figcaption className="mt-2 text-[13px] leading-relaxed text-steel">{p.caption}</figcaption>
+                  <figcaption className="mt-2 flex gap-3 text-[13px] leading-relaxed text-steel">
+                    <span aria-hidden="true" className="font-display tabular-nums text-ai">
+                      {String(i + 1).padStart(2, "0")}/{String(fieldPhotos.length).padStart(2, "0")}
+                    </span>
+                    {p.caption}
+                  </figcaption>
                 </figure>
               </li>
             ))}
           </ul>
-        </Container>
+          <Container className="w-full">
+            <div aria-hidden="true" className="hscroll-bar mt-6">
+              <span />
+            </div>
+          </Container>
+        </div>
       </section>
 
       <section id="requirements" className="scroll-mt-24 bg-mist py-20 md:py-28">
@@ -445,18 +457,27 @@ export default function RecruitPage() {
       <section className="py-20 md:py-28">
         <Container>
           <SectionHeading title="ある1日の流れ" side="働き方" lead={dayScheduleNote} />
-          <ol data-reveal-stagger="90" className="mt-12 max-w-3xl border-l-[3px] border-sky">
-            {daySchedule.map((d, i) => (
-              <li key={i} className="relative grid grid-cols-[96px_1fr] gap-4 py-4 pl-6 md:grid-cols-[120px_1fr] md:pl-10">
-                <span aria-hidden="true" className="absolute -left-[8px] top-[26px] h-[13px] w-[13px] rounded-full border-[3px] border-sky bg-white" />
-                <p className="font-display text-lg font-extrabold tabular-nums text-ai md:text-xl">{d.time}</p>
-                <div>
-                  <p className="text-[16px] font-bold md:text-lg">{d.title}</p>
-                  {d.body && <p className="mt-1 text-[14px] text-steel">{d.body}</p>}
-                </div>
-              </li>
-            ))}
-          </ol>
+          <div data-progress className="dayline relative mt-12 max-w-3xl">
+            <div aria-hidden="true" data-progress-track className="dayline-track">
+              <span className="dayline-fill" />
+            </div>
+            <ol data-reveal-stagger="90">
+              {daySchedule.map((d, i) => (
+                <li
+                  key={i}
+                  data-progress-step
+                  className="dayline-step relative grid grid-cols-[96px_1fr] gap-4 py-4 pl-6 md:grid-cols-[120px_1fr] md:pl-10"
+                >
+                  <span aria-hidden="true" data-progress-node className="dayline-node" />
+                  <p className="font-display text-lg font-extrabold tabular-nums text-ai md:text-xl">{d.time}</p>
+                  <div>
+                    <p className="text-[16px] font-bold md:text-lg">{d.title}</p>
+                    {d.body && <p className="mt-1 text-[14px] text-steel">{d.body}</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
           <p className="mt-6 text-[14px]">
             <Link href="/column/overtime-cap/" className="text-ai underline underline-offset-4">
               建設業の残業上限規制と、求人で確認したいこと（コラム）
