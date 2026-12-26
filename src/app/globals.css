@@ -1051,6 +1051,7 @@ html:not(.js) .dayline {
   .line-mask > span { animation: none; transform: none; }
   .dayline { --sp: 1 !important; }
   .dayline-node { transition: none; }
+}
 
 /* ───────── 見出しのタイピング演出：打ち込み位置の縦線（カーソル） ───────── */
 .type-caret {
