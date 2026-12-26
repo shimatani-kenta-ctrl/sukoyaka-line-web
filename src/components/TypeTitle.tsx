@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
  * 見出しを1文字ずつ打ち込むように表示する（タイピング演出）。
  * - 読み上げソフトと検索エンジンには、最初から全文が渡る
  * - 「視差効果を減らす」設定の方には、動かさず全文を表示する
- * - 長い見出しでも待たせないよう、全体で約1.3秒に収める
+ * - 長い見出しでも待たせないよう、全体で約1.4秒に収める
  */
 export function TypeTitle({ text, delay = 450 }: { text: string; delay?: number }) {
   const chars = Array.from(text);
@@ -18,7 +18,7 @@ export function TypeTitle({ text, delay = 450 }: { text: string; delay?: number 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setShown(0);
     setDone(false);
-    const per = Math.min(75, 1300 / Math.max(1, chars.length));
+    const per = Math.min(110, 1400 / Math.max(1, chars.length));
     let n = 0;
     let timer = 0;
     const tick = () => {

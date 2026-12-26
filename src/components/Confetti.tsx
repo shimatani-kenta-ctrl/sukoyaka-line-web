@@ -22,7 +22,7 @@ export function Confetti() {
     canvas.height = h * dpr;
     ctx.scale(dpr, dpr);
     const colors = ["#00c2cb", "#1f5a96", "#0e2a47", "#bfeef0", "#ffffff"];
-    const count = w < 640 ? 90 : 150;
+    const count = w < 640 ? 120 : 180;
     // 画面の左右の下から、中央に向けて吹き上げる
     const parts = Array.from({ length: count }, (_, i) => {
       const left = i % 2 === 0;
@@ -33,7 +33,7 @@ export function Confetti() {
         y: h * 0.82,
         vx: Math.cos((angle * Math.PI) / 180) * speed,
         vy: Math.sin((angle * Math.PI) / 180) * speed,
-        size: 5 + Math.random() * 6,
+        size: 7 + Math.random() * 7,
         rot: Math.random() * Math.PI,
         vr: (Math.random() - 0.5) * 0.3,
         color: colors[i % colors.length],
