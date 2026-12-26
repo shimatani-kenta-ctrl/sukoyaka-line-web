@@ -60,6 +60,7 @@ export function ButtonLink({
   return (
     <Link
       href={href}
+      data-magnet
       className={`group relative inline-flex min-h-12 items-center justify-center overflow-hidden rounded-sm px-7 text-[15px] tracking-[0.1em] transition-colors duration-300 before:absolute before:inset-0 before:-translate-x-full before:transition-transform before:duration-500 before:ease-in-out hover:before:translate-x-0 motion-reduce:before:transition-none ${styles}`}
     >
       <span className="relative inline-flex items-center gap-3">

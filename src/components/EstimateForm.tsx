@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "@/config/site";
+import { Confetti } from "./Confetti";
 import {
   FILE_ACCEPT,
   MAX_FILES,
@@ -244,6 +245,7 @@ export function EstimateForm() {
   if (send === "sent") {
     return (
       <div ref={topRef} role="status" className="border-t-[3px] border-ai bg-white px-6 py-12 md:px-12">
+        <Confetti />
         <h2 className="text-2xl">見積もりのご依頼を受け付けました</h2>
         <p className="mt-4 text-[15px] text-steel">
           ありがとうございます。内容を確認のうえ、担当者よりご連絡いたします。

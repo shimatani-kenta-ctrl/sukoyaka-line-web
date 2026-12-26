@@ -1051,4 +1051,66 @@ html:not(.js) .dayline {
   .line-mask > span { animation: none; transform: none; }
   .dayline { --sp: 1 !important; }
   .dayline-node { transition: none; }
+
+/* ───────── 見出しのタイピング演出：打ち込み位置の縦線（カーソル） ───────── */
+.type-caret {
+  display: inline-block;
+  width: 0;
+  height: 0.95em;
+  margin-left: 0.06em;
+  vertical-align: -0.08em;
+  box-shadow: 0 0 0 1.5px var(--color-sky);
+  animation: caret-blink 0.8s steps(1) infinite;
+  transition: opacity 0.4s ease;
+}
+.type-caret.is-done {
+  opacity: 0;
+  animation: none;
+}
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+/* ───────── ボタンの吸い寄せ（data-magnet）：離れたときに、なめらかに元の位置へ戻す ───────── */
+@media (hover: hover) and (pointer: fine) {
+  [data-magnet] {
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      color 0.3s ease,
+      background-color 0.3s ease,
+      border-color 0.3s ease;
+    will-change: transform;
+  }
+}
+
+/* ───────── スマホのメニュー：右からすっと出る引き出し ───────── */
+.drawer {
+  visibility: hidden;
+  transform: translate3d(100%, 0, 0);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 0.45s;
+}
+.drawer.is-open {
+  visibility: visible;
+  transform: none;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s;
+}
+.drawer-item {
+  opacity: 0;
+  transform: translate3d(18px, 0, 0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.drawer.is-open .drawer-item {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s ease calc(var(--i, 0) * 45ms + 140ms),
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 45ms + 140ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer, .drawer.is-open, .drawer-item, .drawer.is-open .drawer-item { transition: none; }
+  .type-caret { display: none; }
 }

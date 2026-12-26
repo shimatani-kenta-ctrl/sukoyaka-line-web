@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "@/config/site";
+import { Confetti } from "./Confetti";
 
 const PREFECTURES = [
   "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県", "茨城県", "栃木県", "群馬県",
@@ -220,6 +221,7 @@ export function ContactForm() {
   if (send === "sent") {
     return (
       <div role="status" className="border-t-[3px] border-ai bg-white px-6 py-12 md:px-12">
+        <Confetti />
         <h2 className="text-2xl">送信しました</h2>
         <p className="mt-4 text-[15px] text-steel">
           お問い合わせありがとうございます。内容を確認のうえ、担当者よりご連絡いたします。
