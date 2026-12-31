@@ -30,6 +30,9 @@ const relatedColumns = [
 /** 架台を施工した事例（題名に「架台」を含む）では、架台のコラムを先頭に出す */
 const frameColumn = { label: "配管架台とは｜役割と、製作から据付まで一社で頼むメリット", href: "/column/pipe-support-frame/" };
 
+/** 配管を更新した事例（題名に「更新」を含む）では、更新時期のコラムを先頭に出す */
+const renewalColumn = { label: "配管の更新時期の目安は？｜「耐用年数15年」の意味と、工場配管で年数より先に見ること", href: "/column/pipe-renewal-timing/" };
+
 /** 施工事例の最後に出す「次の一歩」。文言はサイト掲載済みの事実のみ（faq.ts・jobs.ts） */
 const nextSteps = [
   {
@@ -206,7 +209,7 @@ export default async function WorkPage({ params }: Props) {
           <div className="mt-16 border-t border-line pt-12">
             <h2 className="text-xl md:text-2xl">工事をご検討の方へ（コラム）</h2>
             <ul className="mt-6 space-y-3 text-[15px]">
-              {(w.title.includes("架台") ? [frameColumn, ...relatedColumns] : relatedColumns).map((c) => (
+              {[...(w.title.includes("更新") ? [renewalColumn] : []), ...(w.title.includes("架台") ? [frameColumn] : []), ...relatedColumns].map((c) => (
                 <li key={c.href}>
                   <Link href={c.href} className="text-ai underline underline-offset-4">
                     {c.label}

@@ -17,6 +17,14 @@ export const columns: {
   visuals?: ColumnVisualKey[];
 }[] = [
   {
+    href: "/column/pipe-renewal-timing/",
+    published: "2027-01-01",
+    date: "2027年1月1日",
+    title: "配管の更新時期の目安は？｜「耐用年数15年」の意味と、工場配管で年数より先に見ること",
+    summary: "「配管の耐用年数15年」は税金の計算のための年数です。国税庁・厚生労働省・国土交通省の資料をもとに、工場配管の更新時期を「今の状態」で判断する考え方を解説します。",
+    audience: "client",
+  },
+  {
     href: "/column/pipefitter-safety/",
     published: "2026-12-15",
     date: "2026年12月15日",
